@@ -1,0 +1,2237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>الكيمياء | البطارية القلوية الجافة (AA 1.5V)</title>
+    <style>
+        /* =====================================================================
+           1. الهوية البصرية وألوان المختبر الفيكتوري (Flat Vector Lab Style)
+           ===================================================================== */
+        :root {
+            --bg-cream: #FDF6F0;
+            --card-white: #FFFFFF;
+            --ink-black: #1A1A1A;
+            --sky-blue: #4DB6E5;
+            --golden-yellow: #F7C654;
+            --coral-red: #E85A4F;
+            --mint-soft: #E6F6F4;
+            --border-thick: 2.5px solid #1A1A1A;
+            --shadow-hard: 4px 4px 0px #1A1A1A;
+            --shadow-hard-sm: 2.5px 2.5px 0px #1A1A1A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', 'Arial', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--ink-black);
+            line-height: 1.65;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* زخارف هندسية كيميائية خفيفة في الخلفية */
+        .bg-decor {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.45;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* =====================================================================
+           2. الترويسة (Header) مع رسمة أدوات المختبر الفيكتورية
+           ===================================================================== */
+        header.lab-header {
+            background-color: var(--bg-cream);
+            border-bottom: 3px solid var(--ink-black);
+            padding: 18px 0 14px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+        }
+
+        .header-title-row {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .main-logo-title {
+            font-size: clamp(2rem, 5vw, 3.1rem);
+            font-weight: 900;
+            color: var(--ink-black);
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .sub-logo-badge {
+            display: inline-block;
+            background-color: var(--golden-yellow);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard-sm);
+            padding: 4px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--ink-black);
+        }
+
+        .lab-glassware-svg {
+            width: 100%;
+            max-width: 340px;
+            height: auto;
+            display: block;
+            margin: 2px auto 0;
+        }
+
+        /* =====================================================================
+           3. شريط التنقل بين الشاشات الأربع (4 Tabs)
+           ===================================================================== */
+        nav.tabs-nav {
+            background-color: var(--card-white);
+            border-bottom: 3px solid var(--ink-black);
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .tabs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        @media (min-width: 768px) {
+            .tabs-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 12px;
+            }
+        }
+
+        .tab-btn {
+            background-color: var(--card-white);
+            color: var(--ink-black);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard-sm);
+            border-radius: 12px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s ease, background-color 0.15s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .tab-btn:hover {
+            background-color: #FFF7EB;
+        }
+
+        .tab-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0px 0px 0px var(--ink-black);
+        }
+
+        .tab-btn.active {
+            background-color: var(--golden-yellow);
+            box-shadow: var(--shadow-hard);
+        }
+
+        /* =====================================================================
+           4. نظام الشاشات والبطاقات الفيكتورية
+           ===================================================================== */
+        main.main-content {
+            flex: 1;
+            padding: 22px 0 40px;
+            position: relative;
+            z-index: 5;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeInView 0.3s ease;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeInView {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .vector-card {
+            background-color: var(--card-white);
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            border-radius: 18px;
+            padding: 18px;
+        }
+
+        .vector-btn {
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard-sm);
+            border-radius: 12px;
+            font-family: inherit;
+            font-weight: 800;
+            cursor: pointer;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .vector-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 0 0 0 var(--ink-black);
+        }
+
+        /* =====================================================================
+           5. تنسيقات الشاشة الأولى: السبورة والمجسم ثلاثي الأبعاد
+           ===================================================================== */
+        .lab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (min-width: 992px) {
+            .lab-grid {
+                grid-template-columns: 1.55fr 1fr;
+            }
+        }
+
+        .board-topbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 2px dashed rgba(26, 26, 26, 0.25);
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 0.92rem;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            border: 2px solid var(--ink-black);
+            background-color: var(--golden-yellow);
+        }
+
+        /* المرحلة أ: رسمة السبورة اليدوية النظيفة */
+        .sketch-stage {
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 18px 12px 24px;
+            text-align: center;
+            background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        .sketch-svg {
+            width: 100%;
+            max-width: 560px;
+            height: auto;
+            margin: 0 auto;
+            display: block;
+        }
+
+        /* زر المفاجأة: مكتوب عليه فقط "تحويل" */
+        .transform-btn {
+            background-color: var(--coral-red);
+            color: #FFFFFF;
+            border: 3px solid var(--ink-black);
+            box-shadow: 5px 5px 0px var(--ink-black);
+            border-radius: 16px;
+            padding: 14px 44px;
+            font-family: inherit;
+            font-size: 1.25rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .transform-btn:hover {
+            background-color: #D9483D;
+            transform: translate(-1px, -1px);
+            box-shadow: 6px 6px 0px var(--ink-black);
+        }
+
+        .transform-btn:active {
+            transform: translate(3px, 3px);
+            box-shadow: 1px 1px 0px var(--ink-black);
+        }
+
+        /* المرحلة ب: حاوية المحرك ثلاثي الأبعاد */
+        .hidden {
+            display: none !important;
+        }
+
+        .controls-panel {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .controls-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .ctrl-btn {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+        }
+
+        .volt-badge {
+            background-color: var(--ink-black);
+            color: var(--sky-blue);
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-family: monospace;
+            font-weight: 900;
+            font-size: 0.9rem;
+            border: 2px solid var(--ink-black);
+        }
+
+        .slider-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+
+        .slider-row label {
+            font-size: 0.82rem;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .slider-row input[type="range"] {
+            flex: 1;
+            accent-color: var(--coral-red);
+            cursor: pointer;
+            height: 8px;
+        }
+
+        .slider-pct {
+            background-color: var(--golden-yellow);
+            border: 1.5px solid var(--ink-black);
+            border-radius: 6px;
+            padding: 2px 8px;
+            font-size: 0.78rem;
+            font-weight: 900;
+            font-family: monospace;
+            min-width: 46px;
+            text-align: center;
+        }
+
+        .canvas-stage {
+            width: 100%;
+            height: 360px;
+            border: 2.5px solid var(--ink-black);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            background-color: #162032;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+        }
+
+        @media (min-width: 640px) {
+            .canvas-stage {
+                height: 410px;
+            }
+        }
+
+        .canvas-stage:active {
+            cursor: grabbing;
+        }
+
+        #battery3dCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .stage-badge-top-right {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: var(--golden-yellow);
+            color: var(--ink-black);
+            border: 2px solid var(--ink-black);
+            box-shadow: 2px 2px 0px var(--ink-black);
+            padding: 4px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .stage-badge-top-left {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: rgba(255, 255, 255, 0.92);
+            color: var(--ink-black);
+            border: 1.5px solid var(--ink-black);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .particles-legend {
+            position: absolute;
+            bottom: 10px;
+            right: 10px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border: 2px solid var(--ink-black);
+            box-shadow: 2px 2px 0px var(--ink-black);
+            padding: 5px 10px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            pointer-events: none;
+            z-index: 4;
+        }
+
+        .legend-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            border: 1.5px solid var(--ink-black);
+            display: inline-block;
+            margin-left: 4px;
+            vertical-align: middle;
+        }
+
+        /* التسميات العائمة أثناء التشريح */
+        .floating-label {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            border: 2px solid var(--ink-black);
+            box-shadow: 2px 2px 0px var(--ink-black);
+            border-radius: 8px;
+            padding: 4px 8px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 900;
+            white-space: nowrap;
+            cursor: pointer;
+            z-index: 5;
+        }
+
+        /* أزرار الطبقات الخمس أسفل المجسم */
+        .layers-pills {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .layers-pills {
+                grid-template-columns: repeat(5, 1fr);
+            }
+        }
+
+        .layer-pill-btn {
+            padding: 8px 6px;
+            font-size: 0.76rem;
+            text-align: center;
+        }
+
+        /* بطاقات الجانب الأيسر (الشرح والمعادلات) */
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-header-tag {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid rgba(26, 26, 26, 0.12);
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        .tag-badge {
+            background-color: var(--golden-yellow);
+            border: 1.5px solid var(--ink-black);
+            padding: 2px 10px;
+            border-radius: 8px;
+            font-size: 0.76rem;
+            font-weight: 900;
+        }
+
+        .chem-box {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .chem-eq {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-family: 'Cambria Math', 'Times New Roman', serif;
+            font-weight: 800;
+            font-size: 0.95rem;
+            color: var(--ink-black);
+        }
+
+        .reaction-item {
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        .reaction-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+
+        .pole-badge {
+            border: 1.5px solid var(--ink-black);
+            border-radius: 6px;
+            padding: 1px 8px;
+            font-size: 0.72rem;
+            font-weight: 900;
+        }
+
+        /* =====================================================================
+           6. تنسيقات التقرير العلمي والطباعة (View 2)
+           ===================================================================== */
+        .report-header-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .report-sheet {
+            max-width: 880px;
+            margin: 0 auto;
+        }
+
+        .report-title-block {
+            border-bottom: 3px solid var(--ink-black);
+            padding-bottom: 16px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .report-meta-box {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+        }
+
+        .report-section {
+            margin-bottom: 20px;
+        }
+
+        .report-section h3 {
+            font-size: 1.08rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .num-square {
+            width: 26px;
+            height: 26px;
+            border: 2px solid var(--ink-black);
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.82rem;
+            font-weight: 900;
+        }
+
+        .info-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+
+        @media (min-width: 640px) {
+            .info-grid-2 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .mini-box {
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 0.86rem;
+        }
+
+        .mini-box h4 {
+            font-size: 0.92rem;
+            font-weight: 900;
+            margin-bottom: 4px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+            margin-top: 8px;
+        }
+
+        table.lab-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        table.lab-table th,
+        table.lab-table td {
+            border: 2px solid var(--ink-black);
+            padding: 9px 10px;
+            text-align: right;
+        }
+
+        table.lab-table th {
+            background-color: var(--golden-yellow);
+            font-weight: 900;
+        }
+
+        /* =====================================================================
+           7. تنسيقات اختبار الطلاب (View 3)
+           ===================================================================== */
+        .quiz-wrap {
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        .quiz-top-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+            font-weight: 900;
+            font-size: 0.88rem;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 14px;
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background-color: var(--coral-red);
+            width: 16.6%;
+            transition: width 0.3s ease;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .option-btn {
+            width: 100%;
+            background-color: var(--bg-cream);
+            border: 2px solid var(--ink-black);
+            box-shadow: var(--shadow-hard-sm);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: var(--ink-black);
+            text-align: right;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .option-btn:hover {
+            background-color: #FFF4E2;
+        }
+
+        .option-letter {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            border: 2px solid var(--ink-black);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .feedback-panel {
+            margin-top: 16px;
+            padding: 12px 14px;
+            border: 2px solid var(--ink-black);
+            border-radius: 12px;
+            font-size: 0.88rem;
+        }
+
+        /* =====================================================================
+           8. تنسيقات فريق العمل (View 4)
+           ===================================================================== */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .team-leader-card {
+                grid-column: span 2;
+            }
+        }
+
+        .role-tag {
+            display: inline-block;
+            border: 2px solid var(--ink-black);
+            border-radius: 8px;
+            padding: 2px 10px;
+            font-size: 0.76rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+        }
+
+        footer.lab-footer {
+            background-color: var(--card-white);
+            border-top: 2.5px solid var(--ink-black);
+            text-align: center;
+            padding: 14px;
+            font-size: 0.82rem;
+            font-weight: 800;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* =====================================================================
+           9. تنسيقات الطباعة (Print Styles)
+           ===================================================================== */
+        @media print {
+            body {
+                background: #FFFFFF !important;
+            }
+            .no-print, header.lab-header, nav.tabs-nav, footer.lab-footer, .bg-decor {
+                display: none !important;
+            }
+            .view-section {
+                display: none !important;
+            }
+            #view-report {
+                display: block !important;
+            }
+            .vector-card {
+                box-shadow: none !important;
+                border: 2px solid #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زخارف هندسية كيميائية خفيفة في الخلفية -->
+    <svg class="bg-decor" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+            <pattern id="chemPattern" width="140" height="140" patternUnits="userSpaceOnUse">
+                <circle cx="25" cy="25" r="7" fill="none" stroke="#4DB6E5" stroke-width="2.5"/>
+                <path d="M105 20 L115 30 M115 20 L105 30" stroke="#E85A4F" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M30 105 V117 M24 111 H36" stroke="#F7C654" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="110" cy="110" r="4" fill="#1A1A1A" opacity="0.35"/>
+                <path d="M70 55 L80 45 M77 58 L87 48" stroke="#E85A4F" stroke-width="2" stroke-linecap="round"/>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#chemPattern)"/>
+    </svg>
+
+    <!-- =====================================================================
+         الترويسة الرئيسية مع رسمة المختبر الفيكتورية
+         ===================================================================== -->
+    <header class="lab-header">
+        <div class="container header-inner">
+            <div class="header-title-row">
+                <h1 class="main-logo-title">الكيمياء</h1>
+                <span class="sub-logo-badge">الخلية الجلفانية: البطارية القلوية الجافة (AA 1.5V)</span>
+            </div>
+
+            <!-- رسمة أدوات المختبر الفيكتورية مطابقة للهوية البصرية -->
+            <svg class="lab-glassware-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg">
+                <!-- زخارف صغيرة حول القوارير -->
+                <circle cx="28" cy="36" r="5" fill="none" stroke="#E85A4F" stroke-width="2.5"/>
+                <path d="M16 62 V72 M11 67 H21" stroke="#4DB6E5" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="52" cy="48" r="9" fill="none" stroke="#F7C654" stroke-width="2.5"/>
+                <path d="M162 34 L174 22 M170 36 L182 24" stroke="#E85A4F" stroke-width="2.5" stroke-linecap="round"/>
+                <path d="M312 32 L320 40 M320 32 L312 40" stroke="#4DB6E5" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="338" cy="54" r="6" fill="none" stroke="#E85A4F" stroke-width="2.5"/>
+
+                <!-- 1. دورق مخروطي أزرق يسار -->
+                <path d="M46 66 H66 L78 96 Q80 102 72 102 H40 Q32 102 34 96 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M39 84 H73 L77 95 Q78 100 72 100 H40 Q34 100 35 95 Z" fill="#4DB6E5"/>
+                <rect x="43" y="61" width="26" height="6" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+
+                <!-- 2. حامل وموقد بنزن ودورق أصفر -->
+                <line x1="94" y1="74" x2="88" y2="102" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+                <line x1="142" y1="74" x2="148" y2="102" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/>
+                <rect x="86" y="70" width="64" height="6" rx="3" fill="#E85A4F" stroke="#1A1A1A" stroke-width="2.5"/>
+                <!-- موقد صغير -->
+                <rect x="108" y="95" width="20" height="7" rx="2" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="2.2"/>
+                <rect x="114" y="90" width="8" height="5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2"/>
+                <path d="M118 78 Q124 85 118 90 Q112 85 118 78 Z" fill="#F7C654" stroke="#1A1A1A" stroke-width="2"/>
+                <!-- دورق أصفر فوق الحامل -->
+                <path d="M108 26 H128 L142 62 Q144 69 136 69 H100 Q92 69 94 62 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M100 49 H136 L141 61 Q142 67 136 67 H100 Q94 67 95 61 Z" fill="#F7C654"/>
+                <rect x="104" y="21" width="28" height="6" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+
+                <!-- 3. مخبار مدرج أزرق -->
+                <rect x="192" y="34" width="20" height="68" rx="4" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+                <rect x="194" y="48" width="16" height="52" rx="2" fill="#4DB6E5"/>
+                <path d="M188 34 H214 Q214 39 212 40 H192 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+                <line x1="193" y1="54" x2="201" y2="54" stroke="#1A1A1A" stroke-width="2.2"/>
+                <line x1="193" y1="64" x2="199" y2="64" stroke="#1A1A1A" stroke-width="2.2"/>
+                <line x1="193" y1="74" x2="201" y2="74" stroke="#1A1A1A" stroke-width="2.2"/>
+                <line x1="193" y1="84" x2="199" y2="84" stroke="#1A1A1A" stroke-width="2.2"/>
+
+                <!-- 4. أنبوبة اختبار صفراء -->
+                <path d="M226 52 H242 V94 A8 8 0 0 1 226 94 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3"/>
+                <path d="M228 74 H240 V94 A6 6 0 0 1 228 94 Z" fill="#F7C654"/>
+                <rect x="223" y="48" width="22" height="5" rx="2.5" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.5"/>
+
+                <!-- 5. دورق كبير أحمر مرجاني يمين -->
+                <path d="M270 46 H294 L312 94 Q315 102 305 102 H259 Q249 102 252 94 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M259 75 H305 L311 93 Q313 100 305 100 H259 Q251 100 253 93 Z" fill="#E85A4F"/>
+                <rect x="266" y="41" width="32" height="6" rx="3" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="2.8"/>
+
+                <!-- خط القاعدة الأرضي -->
+                <line x1="14" y1="103" x2="346" y2="103" stroke="#1A1A1A" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         شريط التنقل بين الشاشات الأربع
+         ===================================================================== -->
+    <nav class="tabs-nav no-print">
+        <div class="container tabs-grid">
+            <button id="tab-lab" class="tab-btn active" onclick="switchView('lab')">
+                <span>1. المختبر والسبورة</span>
+            </button>
+            <button id="tab-report" class="tab-btn" onclick="switchView('report')">
+                <span>2. التقرير العلمي</span>
+            </button>
+            <button id="tab-quiz" class="tab-btn" onclick="switchView('quiz')">
+                <span>3. اختبار الطلاب</span>
+            </button>
+            <button id="tab-team" class="tab-btn" onclick="switchView('team')">
+                <span>4. فريق العمل</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         المحتوى الرئيسي (4 شاشات مستقلة)
+         ===================================================================== -->
+    <main class="main-content container">
+
+        <!-- =================================================================
+             الشاشة 1: المختبر والسبورة التفاعلية (الرسمة اليدوية -> 3D -> التشريح)
+             ================================================================= -->
+        <section id="view-lab" class="view-section active">
+            <div class="lab-grid">
+
+                <!-- العمود الأيمن: لوحة السبورة والمجسم ثلاثي الأبعاد -->
+                <div class="vector-card">
+                    <div class="board-topbar">
+                        <div class="status-pill">
+                            <span id="board-status-dot" class="status-dot"></span>
+                            <span id="board-status-label">مخطط السبورة</span>
+                        </div>
+                        <button id="btn-reset-sketch" class="vector-btn ctrl-btn hidden" style="background:#FFFFFF;" onclick="resetToSketch()">
+                            العودة للرسمة
+                        </button>
+                    </div>
+
+                    <!-- المرحلة (أ): الرسمة اليدوية النظيفة بدون علامات استفهام + زر "تحويل" فقط -->
+                    <div id="sketch-view" class="sketch-stage">
+                        <svg class="sketch-svg" viewBox="0 0 600 285" xmlns="http://www.w3.org/2000/svg">
+                            <!-- أسلاك الدائرة الخارجية بالقلم -->
+                            <path d="M 122 145 C 85 145, 85 52, 295 52 C 505 52, 505 145, 472 145" fill="none" stroke="#475569" stroke-width="2.5" stroke-dasharray="7 5" stroke-linecap="round"/>
+
+                            <!-- مصباح صغير مرسوم باليد أعلى الدائرة -->
+                            <circle cx="295" cy="52" r="16" fill="#FFFBEB" stroke="#1A1A1A" stroke-width="2.3"/>
+                            <path d="M 289 55 L 293 48 L 297 55 L 301 48" fill="none" stroke="#D97706" stroke-width="2" stroke-linecap="round"/>
+                            <text x="295" y="26" text-anchor="middle" font-size="13" font-weight="800" fill="#1A1A1A">الدائرة الخارجية (سريان الإلكترونات e⁻)</text>
+
+                            <!-- النتوء الموجب (+) على اليسار -->
+                            <path d="M 140 122 L 123 123 Q 120 145 123 167 L 140 168" fill="#E2E8F0" stroke="#1A1A1A" stroke-width="2.8" stroke-linejoin="round"/>
+                            <text x="95" y="114" text-anchor="middle" font-size="14" font-weight="900" fill="#E85A4F">القطب الموجب (+)</text>
+
+                            <!-- جسم البطارية الخارجي المرسوم باليد -->
+                            <path d="M 140 92 Q 305 89 470 92 Q 473 145 470 198 Q 305 201 140 198 Q 137 145 140 92 Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+
+                            <!-- طبقة الكاثود (ثاني أكسيد المنغنيز MnO2) -->
+                            <path d="M 150 102 H 460 V 117 H 150 Z" fill="#FEE2E2" stroke="#E85A4F" stroke-width="1.8"/>
+                            <path d="M 150 173 H 460 V 188 H 150 Z" fill="#FEE2E2" stroke="#E85A4F" stroke-width="1.8"/>
+                            <text x="305" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#991B1B">الكاثود: ثاني أكسيد المنغنيز (MnO₂)</text>
+
+                            <!-- الفاصل المسامي والمحلول القلوي (KOH) -->
+                            <line x1="152" y1="123" x2="458" y2="123" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 4"/>
+                            <line x1="152" y1="167" x2="458" y2="167" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 4"/>
+                            <text x="382" y="135" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">فاصل + محلول قلوي (KOH)</text>
+
+                            <!-- قلب الأنود (مسحوق الزنك Zn) -->
+                            <rect x="155" y="138" width="302" height="24" rx="4" fill="#E0F2FE"/>
+                            <text x="235" y="162" text-anchor="middle" font-size="12" font-weight="800" fill="#0369A1">الأنود: مسحوق الزنك (Zn)</text>
+
+                            <!-- المسمار النحاسي في المنتصف -->
+                            <rect x="172" y="142" width="298" height="6" rx="2" fill="#F7C654" stroke="#1A1A1A" stroke-width="1.8"/>
+                            <text x="320" y="184" text-anchor="middle" font-size="12" font-weight="800" fill="#1A1A1A">المسمار النحاسي (مجمّع الإلكترونات)</text>
+
+                            <!-- القطب السالب (-) على اليمين -->
+                            <text x="526" y="150" text-anchor="middle" font-size="14" font-weight="900" fill="#0369A1">القطب السالب (-)</text>
+
+                            <!-- سهم توضيحي سفلي -->
+                            <text x="305" y="232" text-anchor="middle" font-size="13" font-weight="800" fill="#334155">مقطع تخطيطي للبطارية القلوية الجافة (AA 1.5V)</text>
+                        </svg>
+
+                        <!-- زر المفاجأة: مكتوب عليه فقط "تحويل" -->
+                        <button class="transform-btn" onclick="triggerTransform()">تحويل</button>
+                    </div>
+
+                    <!-- المرحلة (ب): المجسم التفاعلي ثلاثي الأبعاد + كشف الداخل + التشريح -->
+                    <div id="interactive-3d-view" class="hidden">
+                        <div class="controls-panel">
+                            <div class="controls-row">
+                                <div class="btn-group">
+                                    <!-- زر كشف الداخل -->
+                                    <button id="btn-cutaway-toggle" class="vector-btn ctrl-btn" style="background:#4DB6E5; color:#1A1A1A;" onclick="toggleCutaway()">
+                                        كشف الداخل (مقطع عرضي)
+                                    </button>
+                                    <!-- زر التشريح -->
+                                    <button id="btn-explode-toggle" class="vector-btn ctrl-btn" style="background:#E85A4F; color:#FFFFFF;" onclick="toggleExplode()">
+                                        تشريح البطارية
+                                    </button>
+                                </div>
+                                <div class="volt-badge">
+                                    الجهد: <span id="volt-display">1.50 V</span>
+                                </div>
+                            </div>
+
+                            <!-- شريط التشريح التدريجي (0% - 100%) -->
+                            <div class="slider-row">
+                                <label for="explode-slider">نسبة التشريح:</label>
+                                <input id="explode-slider" type="range" min="0" max="100" value="0" oninput="onExplodeSlider(this.value)">
+                                <span id="explode-percent" class="slider-pct">0%</span>
+                            </div>
+
+                            <!-- أزرار التحكم بالحركة والدائرة -->
+                            <div class="controls-row">
+                                <div class="btn-group">
+                                    <button id="btn-circuit-toggle" class="vector-btn ctrl-btn" style="background:#FFFFFF;" onclick="toggleCircuit()">
+                                        التيار: نشط
+                                    </button>
+                                    <button id="btn-spin-toggle" class="vector-btn ctrl-btn" style="background:#FFFFFF;" onclick="toggleSpin()">
+                                        إيقاف الدوران
+                                    </button>
+                                    <button class="vector-btn ctrl-btn" style="background:#FFFFFF;" onclick="resetCameraView()">
+                                        إعادة الزاوية
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- لوحة العرض ثلاثي الأبعاد -->
+                        <div id="canvas-stage" class="canvas-stage">
+                            <canvas id="battery3dCanvas"></canvas>
+
+                            <div id="stage-badge" class="stage-badge-top-right">
+                                بطارية ريموت حقيقية (AA 1.5V) — اضغط "كشف الداخل"
+                            </div>
+                            <div class="stage-badge-top-left">
+                                اسحب للتدوير • انقر على أي طبقة
+                            </div>
+
+                            <!-- بطاقات التسمية العائمة أثناء التشريح -->
+                            <button id="label-casing" class="floating-label hidden" style="background:#FFFFFF;" onclick="selectPart('casing')">1. الغلاف الموجب (+)</button>
+                            <button id="label-cathode" class="floating-label hidden" style="background:#E85A4F; color:#FFFFFF;" onclick="selectPart('cathode')">2. الكاثود (MnO₂)</button>
+                            <button id="label-separator" class="floating-label hidden" style="background:#F7C654;" onclick="selectPart('separator')">3. الفاصل (KOH)</button>
+                            <button id="label-anode" class="floating-label hidden" style="background:#4DB6E5;" onclick="selectPart('anode')">4. الأنود (زنك Zn)</button>
+                            <button id="label-collector" class="floating-label hidden" style="background:#F7C654;" onclick="selectPart('collector')">5. المسمار النحاسي (-)</button>
+
+                            <!-- دليل الجسيمات عند كشف الداخل -->
+                            <div id="particles-legend" class="particles-legend hidden">
+                                <span><span class="legend-dot" style="background:#F7C654;"></span> إلكترونات (e⁻)</span>
+                                <span><span class="legend-dot" style="background:#4DB6E5;"></span> أيونات (OH⁻)</span>
+                            </div>
+                        </div>
+
+                        <!-- أزرار الاختيار السريع للطبقات الخمس -->
+                        <div class="layers-pills">
+                            <button class="vector-btn layer-pill-btn" style="background:#FFFFFF;" onclick="selectPart('casing')">1. الغلاف الفولاذي</button>
+                            <button class="vector-btn layer-pill-btn" style="background:#E85A4F; color:#FFFFFF;" onclick="selectPart('cathode')">2. الكاثود (MnO₂)</button>
+                            <button class="vector-btn layer-pill-btn" style="background:#F7C654;" onclick="selectPart('separator')">3. الفاصل (KOH)</button>
+                            <button class="vector-btn layer-pill-btn" style="background:#4DB6E5;" onclick="selectPart('anode')">4. الأنود (Zn)</button>
+                            <button class="vector-btn layer-pill-btn" style="background:#FFFFFF;" onclick="selectPart('collector')">5. المسمار النحاسي</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: بطاقة التحليل العلمي والمعادلات -->
+                <div class="side-stack">
+                    <div id="part-info-card" class="vector-card">
+                        <div class="card-header-tag">
+                            <span class="tag-badge">بطاقة التحليل</span>
+                            <span style="font-size:0.78rem; font-weight:800; color:#475569;">AA-CELL 1.5V</span>
+                        </div>
+                        <h3 id="part-title" style="font-size:1.1rem; font-weight:900; margin-bottom:8px;">كيف تعمل البطارية القلوية؟</h3>
+                        <p id="part-desc" style="font-size:0.88rem; color:#334155;">
+                            في قلب البطارية يتأكسد <strong>مسحوق الزنك (Zn)</strong> في وجود المحلول القلوي (KOH) ليُنتج إلكترونات تنتقل عبر المسمار النحاسي إلى القطب السالب، ثم عبر الجهاز إلى الكاثود (MnO₂) ليحدث الاختزال.
+                        </p>
+                        <div id="part-formula-box" class="chem-box">
+                            <span style="font-size:0.75rem; font-weight:800; color:#475569; display:block; margin-bottom:4px;">التفاعل الكلي للخلية الجلفانية:</span>
+                            <div class="chem-eq">Zn<sub>(s)</sub> + 2MnO<sub>2(s)</sub> → ZnO<sub>(s)</sub> + Mn<sub>2</sub>O<sub>3(s)</sub></div>
+                        </div>
+                    </div>
+
+                    <div class="vector-card">
+                        <h4 style="font-size:0.86rem; font-weight:900;">معادلات الأكسدة والاختزال:</h4>
+
+                        <div class="reaction-item" style="background: rgba(247, 198, 84, 0.22);">
+                            <div class="reaction-top">
+                                <span>1. الأنود (أكسدة الزنك)</span>
+                                <span class="pole-badge" style="background:#F7C654;">سالب (-)</span>
+                            </div>
+                            <div class="chem-eq" style="text-align:center;">Zn + 2OH<sup>-</sup> → ZnO + H<sub>2</sub>O + 2e<sup>-</sup></div>
+                        </div>
+
+                        <div class="reaction-item" style="background: rgba(232, 90, 79, 0.14);">
+                            <div class="reaction-top">
+                                <span>2. الكاثود (اختزال المنغنيز)</span>
+                                <span class="pole-badge" style="background:#E85A4F; color:#FFFFFF;">موجب (+)</span>
+                            </div>
+                            <div class="chem-eq" style="text-align:center;">2MnO<sub>2</sub> + H<sub>2</sub>O + 2e<sup>-</sup> → Mn<sub>2</sub>O<sub>3</sub> + 2OH<sup>-</sup></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =================================================================
+             الشاشة 2: التقرير العلمي الرسمي (جاهز للطباعة)
+             ================================================================= -->
+        <section id="view-report" class="view-section">
+            <div class="report-sheet">
+                <div class="report-header-bar no-print">
+                    <div>
+                        <span class="tag-badge" style="background:#4DB6E5;">إعداد: إبراهيم فارع</span>
+                        <h2 style="font-size:1.35rem; font-weight:900; margin-top:4px;">التقرير العلمي الرسمي للمشروع</h2>
+                    </div>
+                    <button class="vector-btn ctrl-btn" style="background:#E85A4F; color:#FFFFFF; padding:10px 18px;" onclick="window.print()">
+                        طباعة التقرير / PDF
+                    </button>
+                </div>
+
+                <div class="vector-card">
+                    <div class="report-title-block">
+                        <div>
+                            <span style="font-size:0.8rem; font-weight:900; color:#E85A4F;">مقرر الكيمياء • الكيمياء الكهربائية</span>
+                            <h2 style="font-size:1.45rem; font-weight:900; margin-top:2px;">البطارية القلوية الجافة (Alkaline AA)</h2>
+                            <p style="font-size:0.86rem; color:#475569;">دراسة التركيب الداخلي، معادلات الأكسدة والاختزال، والتطبيقات العملية</p>
+                        </div>
+                        <div class="report-meta-box">
+                            <div>قائد الفريق: <strong>تمّام عبدالله</strong></div>
+                            <div>عدد الطلاب: <strong>6 طلاب</strong></div>
+                            <div>الجهد الاسمي: <strong>1.50 V</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><span class="num-square" style="background:#F7C654;">1</span> المقدمة وأهمية البطارية القلوية</h3>
+                        <p style="font-size:0.9rem; color:#1E293B;">
+                            تُعد البطاريات الجافة من أكثر الخلايا الجلفانية انتشاراً في حياتنا اليومية لسهولة حملها وأمانها العالي وعدم وجود سوائل حرة قابلة للانسكاب. وقد جاءت <strong>البطارية القلوية (Alkaline Battery)</strong> كتطوير متقدم لبطارية الخارصين-كربون التقليدية؛ حيث استُبدل المحلول الحمضي بمحلول قلوي من <strong>هيدروكسيد البوتاسيوم (KOH)</strong>، مما ضاعف من سعتها الكهربائية وعمرها التشغيلي وجعلها الخيار الأول لتشغيل أجهزة التحكم عن بُعد (الريموت)، الساعات، والألعاب.
+                        </p>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><span class="num-square" style="background:#4DB6E5;">2</span> التركيب الكيميائي للخلية من الداخل</h3>
+                        <div class="info-grid-2">
+                            <div class="mini-box">
+                                <h4>أ) الأنود (القطب السالب - Anode)</h4>
+                                <p>يتكون من <strong>مسحوق الزنك النقي (Zn)</strong> المخلوط بهلام الإلكتروليت لزيادة مساحة السطح المعرضة للتفاعل.</p>
+                            </div>
+                            <div class="mini-box">
+                                <h4>ب) الكاثود (القطب الموجب - Cathode)</h4>
+                                <p>عجينة مضغوطة من <strong>ثاني أكسيد المنغنيز (MnO₂)</strong> ومسحوق الجرافيت لتحسين التوصيل الكهربائي.</p>
+                            </div>
+                            <div class="mini-box">
+                                <h4>ج) المحلول القلوي والفاصل</h4>
+                                <p>عجينة من <strong>هيدروكسيد البوتاسيوم (KOH)</strong>، يفصل بين القطبين غشاء مسامي يسمح بمرور أيونات (OH⁻) ويمنع التماس.</p>
+                            </div>
+                            <div class="mini-box">
+                                <h4>د) المسمار النحاسي والغلاف الفولاذي</h4>
+                                <p>يجمع المسمار النحاسي الإلكترونات نحو القطب السالب (-)، بينما ينقل الغلاف الفولاذي التيار للقطب الموجب (+).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><span class="num-square" style="background:#E85A4F; color:#FFFFFF;">3</span> معادلات الأكسدة والاختزال</h3>
+                        <div class="mini-box" style="display:flex; flex-direction:column; gap:8px;">
+                            <div><strong>الأكسدة (عند الأنود):</strong> <span class="chem-eq">Zn<sub>(s)</sub> + 2OH<sup>-</sup><sub>(aq)</sub> → ZnO<sub>(s)</sub> + H<sub>2</sub>O<sub>(l)</sub> + 2e<sup>-</sup></span></div>
+                            <div><strong>الاختزال (عند الكاثود):</strong> <span class="chem-eq">2MnO<sub>2(s)</sub> + H<sub>2</sub>O<sub>(l)</sub> + 2e<sup>-</sup> → Mn<sub>2</sub>O<sub>3(s)</sub> + 2OH<sup>-</sup><sub>(aq)</sub></span></div>
+                            <div><strong style="color:#E85A4F;">التفاعل الكلي للخلية (1.5V):</strong> <span class="chem-eq">Zn<sub>(s)</sub> + 2MnO<sub>2(s)</sub> → ZnO<sub>(s)</sub> + Mn<sub>2</sub>O<sub>3(s)</sub></span></div>
+                        </div>
+                    </div>
+
+                    <div class="report-section">
+                        <h3><span class="num-square" style="background:#FFFFFF;">4</span> أسماء الطلاب المشاركين في المشروع</h3>
+                        <div class="table-wrap">
+                            <table class="lab-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width:45px; text-align:center;">م</th>
+                                        <th>اسم الطالب</th>
+                                        <th>المهمة في المشروع</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">1</td>
+                                        <td><strong>تمّام عبدالله (قائد الفريق)</strong></td>
+                                        <td>قائد المشروع والمُقدّم الرئيسي على السبورة (يقدّم الشرح التفاعلي الكامل ويدير عرض المحاكاة ثلاثية الأبعاد والتشريح)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">2</td>
+                                        <td><strong>إبراهيم فارع</strong></td>
+                                        <td>مسؤول البحث وإعداد التقرير العلمي (إعداد المحتوى العلمي، كتابة المعادلات، وتنسيق التقرير الرسمي للطباعة)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">3</td>
+                                        <td><strong>عبدالله حيدرة</strong></td>
+                                        <td>مسؤول الاختبار التفاعلي والأسئلة (إعداد وتقديم فقرة الأسئلة التفاعلية على السبورة بعد الشرح لقياس استيعاب الطلاب)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">4</td>
+                                        <td><strong>محمد عايش</strong></td>
+                                        <td>مسؤول التحكم التقني وتشغيل العرض (على اللابتوب) — إدارة المنصة التفاعلية على اللابتوب وتنفيذ أوامر التحويل والتشريح وتدوير المجسم بالتزامن مع شرح القائد على السبورة</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">5</td>
+                                        <td><strong>عبدالرحمن هوساوي</strong></td>
+                                        <td>مسؤول التدقيق اللغوي ومراجعة المصطلحات (مراجعة الصياغة اللغوية والمصطلحات الكيميائية في التقرير والاختبار قبل التسليم)</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="text-align:center; font-weight:900;">6</td>
+                                        <td><strong>أحمد بريك</strong></td>
+                                        <td>منسق المراجع والتجهيز اللوجستي (تجميع المراجع العلمية الإثرائية وتنظيم ملفات التسليم النهائي للمشروع)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             الشاشة 3: اختبار تفاعلي لقياس فهم الطلاب (6 أسئلة)
+             ================================================================= -->
+        <section id="view-quiz" class="view-section">
+            <div class="quiz-wrap">
+                <div style="text-align:center; margin-bottom:18px;">
+                    <span class="tag-badge">إدارة الفقرة: عبدالله حيدرة</span>
+                    <h2 style="font-size:1.5rem; font-weight:900; margin-top:6px;">اختبار قياس فهم الطلاب</h2>
+                    <p style="font-size:0.86rem; color:#475569;">6 أسئلة تفاعلية للتأكد من استيعاب الطلاب لتركيب وعمل البطارية القلوية</p>
+                </div>
+
+                <div id="quiz-box" class="vector-card">
+                    <div class="quiz-top-meta">
+                        <span id="q-counter">السؤال 1 من 6</span>
+                        <span id="q-score" class="tag-badge" style="background:#4DB6E5;">النقاط: 0</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div id="q-progress" class="progress-fill"></div>
+                    </div>
+
+                    <h3 id="q-text" style="font-size:1.1rem; font-weight:900;"></h3>
+
+                    <div id="q-options" class="options-list"></div>
+
+                    <div id="q-feedback" class="feedback-panel hidden">
+                        <div id="q-feedback-title" style="font-weight:900; margin-bottom:4px;"></div>
+                        <p id="q-feedback-desc"></p>
+                    </div>
+
+                    <div style="margin-top:16px; text-align:left;">
+                        <button id="q-next-btn" class="vector-btn ctrl-btn hidden" style="background:#F7C654; padding:10px 20px;" onclick="nextQuizQuestion()">
+                            السؤال التالي
+                        </button>
+                    </div>
+                </div>
+
+                <div id="quiz-end" class="vector-card hidden" style="text-align:center; padding:30px 18px;">
+                    <div style="display:inline-block; background:#F7C654; border:2.5px solid #1A1A1A; box-shadow:3px 3px 0 #1A1A1A; border-radius:14px; padding:10px 20px; font-weight:900; font-size:1.2rem; margin-bottom:12px;">
+                        اكتمل الاختبار!
+                    </div>
+                    <p id="q-final-msg" style="font-size:0.95rem; color:#334155; margin-bottom:16px;"></p>
+                    <div class="mini-box" style="display:inline-block; padding:14px 32px; margin-bottom:18px;">
+                        <span style="display:block; font-size:0.78rem; font-weight:800; color:#475569;">الدرجة النهائية</span>
+                        <span id="q-final-score" style="font-size:1.8rem; font-weight:900; color:#E85A4F; font-family:monospace;">6 / 6</span>
+                    </div>
+                    <div>
+                        <button class="vector-btn ctrl-btn" style="background:#4DB6E5; padding:10px 22px;" onclick="resetQuiz()">
+                            إعادة الاختبار لطالب آخر
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================
+             الشاشة 4: فريق العمل وتوزيع الأدوار
+             ================================================================= -->
+        <section id="view-team" class="view-section">
+            <div style="text-align:center; margin-bottom:18px;">
+                <span class="tag-badge" style="background:#4DB6E5;">خطة الفريق</span>
+                <h2 style="font-size:1.5rem; font-weight:900; margin-top:6px;">فريق المشروع وتوزيع المهام</h2>
+            </div>
+
+            <div class="team-grid">
+                <!-- 1. تمام عبدالله -->
+                <div class="vector-card team-leader-card" style="background: rgba(247, 198, 84, 0.22);">
+                    <span class="role-tag" style="background:#1A1A1A; color:#F7C654;">قائد المشروع والمُقدّم الرئيسي على السبورة • 01</span>
+                    <h3 style="font-size:1.2rem; font-weight:900;">تمّام عبدالله</h3>
+                    <p style="font-size:0.9rem; color:#1E293B; margin-top:4px;">
+                        يقدّم الشرح التفاعلي الكامل على السبورة ويدير عرض المحاكاة ثلاثية الأبعاد والتشريح أمام الطلاب والمعلم.
+                    </p>
+                </div>
+
+                <!-- 2. إبراهيم فارع -->
+                <div class="vector-card">
+                    <span class="role-tag" style="background:#4DB6E5;">مسؤول البحث وإعداد التقرير العلمي • 02</span>
+                    <h3 style="font-size:1.08rem; font-weight:900;">إبراهيم فارع</h3>
+                    <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+                        إعداد المحتوى العلمي للبطارية القلوية، كتابة معادلات الأكسدة والاختزال، وتنسيق التقرير الرسمي للطباعة.
+                    </p>
+                </div>
+
+                <!-- 3. عبدالله حيدرة -->
+                <div class="vector-card">
+                    <span class="role-tag" style="background:#E85A4F; color:#FFFFFF;">مسؤول الاختبار التفاعلي والأسئلة • 03</span>
+                    <h3 style="font-size:1.08rem; font-weight:900;">عبدالله حيدرة</h3>
+                    <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+                        إعداد وتقديم فقرة الأسئلة التفاعلية على السبورة بعد الشرح لقياس مستوى استيعاب الطلاب.
+                    </p>
+                </div>
+
+                <!-- 4. محمد عايش -->
+                <div class="vector-card">
+                    <span class="role-tag" style="background:#F7C654;">مسؤول التحكم التقني وتشغيل العرض (على اللابتوب) • 04</span>
+                    <h3 style="font-size:1.08rem; font-weight:900;">محمد عايش</h3>
+                    <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+                        إدارة المنصة التفاعلية على اللابتوب وتنفيذ أوامر التحويل والتشريح وتدوير المجسم بالتزامن مع شرح القائد على السبورة.
+                    </p>
+                </div>
+
+                <!-- 5. عبدالرحمن هوساوي -->
+                <div class="vector-card">
+                    <span class="role-tag" style="background:#FFFFFF;">مسؤول التدقيق اللغوي ومراجعة المصطلحات • 05</span>
+                    <h3 style="font-size:1.08rem; font-weight:900;">عبدالرحمن هوساوي</h3>
+                    <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+                        مراجعة الصياغة اللغوية والمصطلحات الكيميائية في التقرير والاختبار قبل التسليم النهائي.
+                    </p>
+                </div>
+
+                <!-- 6. أحمد بريك -->
+                <div class="vector-card" style="grid-column: span 2;">
+                    <span class="role-tag" style="background:#E2E8F0;">منسق المراجع والتجهيز اللوجستي • 06</span>
+                    <h3 style="font-size:1.08rem; font-weight:900;">أحمد بريك</h3>
+                    <p style="font-size:0.88rem; color:#334155; margin-top:4px;">
+                        تجميع المراجع العلمية الإثرائية وتنظيم ملفات التسليم النهائي للمشروع.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- تذييل -->
+    <footer class="lab-footer no-print">
+        مشروع الكيمياء • البطارية القلوية الجافة (AA 1.5V) • فريق القائد تمّام عبدالله
+    </footer>
+
+    <!-- =====================================================================
+         الأكواد البرمجية الكاملة والمستقلة 100% (Zero External Dependencies)
+         ===================================================================== -->
+    <script>
+        // ==========================================
+        // 1. التنقل بين الشاشات الأربع
+        // ==========================================
+        function switchView(viewId) {
+            var views = ['lab', 'report', 'quiz', 'team'];
+            for (var i = 0; i < views.length; i++) {
+                var v = views[i];
+                var sec = document.getElementById('view-' + v);
+                var tab = document.getElementById('tab-' + v);
+                if (sec) sec.classList.remove('active');
+                if (tab) tab.classList.remove('active');
+            }
+
+            var activeSec = document.getElementById('view-' + viewId);
+            var activeTab = document.getElementById('tab-' + viewId);
+            if (activeSec) activeSec.classList.add('active');
+            if (activeTab) activeTab.classList.add('active');
+
+            if (viewId === 'lab' && is3DActive) {
+                resize3DCanvas();
+            }
+        }
+
+        // ==========================================
+        // 2. بيانات الطبقات الخمس للبطارية القلوية
+        // ==========================================
+        var batteryPartsData = {
+            casing: {
+                title: "1. الغلاف الفولاذي والقطب الموجب (+)",
+                desc: "غلاف خارجي من الفولاذ المطلي بالنيكل يحمي مكونات الخلية من التسرب وينقل التيار الكهربائي إلى النتوء العلوي الموجب (+).",
+                formula: "القطب الموجب (+) • تجميع التيار من الكاثود",
+                bg: "#FFFFFF"
+            },
+            cathode: {
+                title: "2. الكاثود: ثاني أكسيد المنغنيز (MnO₂)",
+                desc: "عجينة مضغوطة من مسحوق ثاني أكسيد المنغنيز الممزوج بالجرافيت لتحسين التوصيل، ويحدث عندها تفاعل الاختزال باستقبال الإلكترونات.",
+                formula: "2MnO₂(s) + H₂O(l) + 2e⁻ → Mn₂O₃(s) + 2OH⁻(aq)",
+                bg: "#FFF5F5"
+            },
+            separator: {
+                title: "3. الفاصل المسامي والمحلول القلوي (KOH)",
+                desc: "غشاء ليفي مشبع بهيدروكسيد البوتاسيوم (KOH) يمنع تلامس الأنود والكاثود لمنع التماس، ويسمح بمرور أيونات الهيدروكسيد (OH⁻).",
+                formula: "وسط قلوي موصل للأيونات: K⁺ + OH⁻",
+                bg: "#FFFBEB"
+            },
+            anode: {
+                title: "4. الأنود: مسحوق الزنك النقي (Zn)",
+                desc: "يتكون من مسحوق الزنك الممزوج بهلام إلكتروليتي لزيادة مساحة السطح؛ يتأكسد الزنك ليعطي إلكترونات تغذي الدائرة الكهربائية.",
+                formula: "Zn(s) + 2OH⁻(aq) → ZnO(s) + H₂O(l) + 2e⁻",
+                bg: "#F0F9FF"
+            },
+            collector: {
+                title: "5. المسمار النحاسي والقاعدة السالبة (-)",
+                desc: "قضيب نحاسي مغروس في قلب مسحوق الزنك لجمع الإلكترونات المتحررة وتوصيلها مباشرة إلى الغطاء السفلي المسطح السالب (-).",
+                formula: "القطب السالب (-) • مصدر الإلكترونات للدائرة الخارجية",
+                bg: "#FEFCE8"
+            }
+        };
+
+        function selectPart(partKey) {
+            var info = batteryPartsData[partKey];
+            if (!info) return;
+            var card = document.getElementById('part-info-card');
+            var titleEl = document.getElementById('part-title');
+            var descEl = document.getElementById('part-desc');
+            var formulaBox = document.getElementById('part-formula-box');
+
+            if (card) card.style.backgroundColor = info.bg;
+            if (titleEl) titleEl.textContent = info.title;
+            if (descEl) descEl.textContent = info.desc;
+            if (formulaBox) {
+                formulaBox.innerHTML =
+                    '<span style="font-size:0.75rem; font-weight:800; color:#475569; display:block; margin-bottom:4px;">المعادلة والوظيفة الكيميائية:</span>' +
+                    '<div class="chem-eq">' + info.formula + '</div>';
+            }
+        }
+
+        // ==========================================
+        // 3. محرك العرض ثلاثي الأبعاد المدمج (Pure HTML5 3D Projection)
+        // ==========================================
+        var is3DActive = false;
+        var isCutawayOpen = false;
+        var spinEnabled = true;
+        var circuitActive = true;
+        var explodeTarget = 0;
+        var explodeCurrent = 0;
+
+        var rotYaw = 0.42;
+        var rotPitch = 0.28;
+        var isDragging = false;
+        var prevPointer = { x: 0, y: 0 };
+        var clickStartPos = { x: 0, y: 0 };
+        var animTime = 0;
+        var animFrameId = null;
+        var hitBoxes = [];
+
+        function triggerTransform() {
+            var sketchView = document.getElementById('sketch-view');
+            var view3D = document.getElementById('interactive-3d-view');
+            var resetBtn = document.getElementById('btn-reset-sketch');
+            var statusDot = document.getElementById('board-status-dot');
+            var statusLabel = document.getElementById('board-status-label');
+
+            if (sketchView) sketchView.classList.add('hidden');
+            if (view3D) view3D.classList.remove('hidden');
+            if (resetBtn) resetBtn.classList.remove('hidden');
+            if (statusDot) statusDot.style.backgroundColor = '#4DB6E5';
+            if (statusLabel) statusLabel.textContent = 'المجسم التفاعلي ثلاثي الأبعاد (3D)';
+
+            is3DActive = true;
+            setCutawayState(false);
+            resize3DCanvas();
+
+            if (!animFrameId) {
+                render3DLoop();
+            }
+        }
+
+        function resetToSketch() {
+            var sketchView = document.getElementById('sketch-view');
+            var view3D = document.getElementById('interactive-3d-view');
+            var resetBtn = document.getElementById('btn-reset-sketch');
+            var statusDot = document.getElementById('board-status-dot');
+            var statusLabel = document.getElementById('board-status-label');
+
+            is3DActive = false;
+            explodeTarget = 0;
+            explodeCurrent = 0;
+            var slider = document.getElementById('explode-slider');
+            if (slider) slider.value = 0;
+            updateExplodeUI(0);
+            setCutawayState(false);
+
+            if (view3D) view3D.classList.add('hidden');
+            if (sketchView) sketchView.classList.remove('hidden');
+            if (resetBtn) resetBtn.classList.add('hidden');
+            if (statusDot) statusDot.style.backgroundColor = '#F7C654';
+            if (statusLabel) statusLabel.textContent = 'مخطط السبورة';
+        }
+
+        function setCutawayState(openState) {
+            isCutawayOpen = openState;
+            var btn = document.getElementById('btn-cutaway-toggle');
+            var badge = document.getElementById('stage-badge');
+            var legend = document.getElementById('particles-legend');
+
+            if (btn) {
+                if (isCutawayOpen) {
+                    btn.style.backgroundColor = '#F7C654';
+                    btn.textContent = 'إغلاق الغلاف الخارجي';
+                    if (badge) badge.textContent = 'مقطع عرضي داخلي — اضغط على أي طبقة للشرح';
+                    if (legend) legend.classList.remove('hidden');
+                } else {
+                    btn.style.backgroundColor = '#4DB6E5';
+                    btn.textContent = 'كشف الداخل (مقطع عرضي)';
+                    if (badge) badge.textContent = 'بطارية ريموت حقيقية (AA 1.5V) — اضغط "كشف الداخل"';
+                    if (legend) legend.classList.add('hidden');
+                }
+            }
+        }
+
+        function toggleCutaway() {
+            if (isCutawayOpen) {
+                explodeTarget = 0;
+                var slider = document.getElementById('explode-slider');
+                if (slider) slider.value = 0;
+                updateExplodeUI(0);
+                setCutawayState(false);
+            } else {
+                setCutawayState(true);
+            }
+        }
+
+        function toggleExplode() {
+            var nextTarget = explodeTarget < 0.5 ? 1 : 0;
+            if (nextTarget > 0 && !isCutawayOpen) {
+                setCutawayState(true);
+            }
+            explodeTarget = nextTarget;
+            var slider = document.getElementById('explode-slider');
+            if (slider) slider.value = Math.round(explodeTarget * 100);
+            updateExplodeUI(explodeTarget);
+        }
+
+        function onExplodeSlider(val) {
+            var factor = parseFloat(val) / 100;
+            if (factor > 0.02 && !isCutawayOpen) {
+                setCutawayState(true);
+            }
+            explodeTarget = factor;
+            updateExplodeUI(explodeTarget);
+        }
+
+        function updateExplodeUI(factor) {
+            var btn = document.getElementById('btn-explode-toggle');
+            var pct = document.getElementById('explode-percent');
+            if (pct) pct.textContent = Math.round(factor * 100) + '%';
+
+            if (btn) {
+                if (factor >= 0.5) {
+                    btn.style.backgroundColor = '#F7C654';
+                    btn.style.color = '#1A1A1A';
+                    btn.textContent = 'تجميع البطارية';
+                } else {
+                    btn.style.backgroundColor = '#E85A4F';
+                    btn.style.color = '#FFFFFF';
+                    btn.textContent = 'تشريح البطارية';
+                }
+            }
+
+            if (factor > 0.15 && spinEnabled) {
+                spinEnabled = false;
+                var spinBtn = document.getElementById('btn-spin-toggle');
+                if (spinBtn) spinBtn.textContent = 'تشغيل الدوران';
+            }
+        }
+
+        function resetCameraView() {
+            rotYaw = 0.42;
+            rotPitch = 0.28;
+        }
+
+        function toggleCircuit() {
+            circuitActive = !circuitActive;
+            var btn = document.getElementById('btn-circuit-toggle');
+            var volt = document.getElementById('volt-display');
+
+            if (btn && volt) {
+                if (circuitActive) {
+                    btn.style.backgroundColor = '#FFFFFF';
+                    btn.textContent = 'التيار: نشط';
+                    volt.textContent = '1.50 V';
+                    volt.style.color = '#4DB6E5';
+                } else {
+                    btn.style.backgroundColor = '#E2E8F0';
+                    btn.textContent = 'التيار: متوقف';
+                    volt.textContent = '0.00 V';
+                    volt.style.color = '#E85A4F';
+                }
+            }
+        }
+
+        function toggleSpin() {
+            spinEnabled = !spinEnabled;
+            var spinBtn = document.getElementById('btn-spin-toggle');
+            if (spinBtn) {
+                spinBtn.textContent = spinEnabled ? 'إيقاف الدوران' : 'تشغيل الدوران';
+            }
+        }
+
+        function resize3DCanvas() {
+            var box = document.getElementById('canvas-stage');
+            var canvas = document.getElementById('battery3dCanvas');
+            if (!box || !canvas) return;
+            var rect = box.getBoundingClientRect();
+            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+            canvas.height = Math.max(300, Math.floor(rect.height * dpr));
+        }
+
+        window.addEventListener('resize', function () {
+            if (is3DActive) resize3DCanvas();
+        });
+
+        function project3D(x, y, z, cx, cy, scale) {
+            var cosY = Math.cos(rotYaw);
+            var sinY = Math.sin(rotYaw);
+            var y1 = y * cosY - z * sinY;
+            var z1 = y * sinY + z * cosY;
+
+            var cosP = Math.cos(rotPitch);
+            var sinP = Math.sin(rotPitch);
+            var x2 = x * cosP - z1 * sinP;
+            var z2 = x * sinP + z1 * cosP;
+
+            var fov = 560;
+            var perspective = fov / (fov + z2 * scale * 0.45);
+            return {
+                sx: cx + x2 * scale * perspective,
+                sy: cy + y1 * scale * perspective,
+                depth: z2
+            };
+        }
+
+        function draw3DCylinder(ctx, cx, cy, scale, xStart, xEnd, rOuter, rInner, angleStart, angleEnd, colors, partKey, labelText) {
+            var steps = 28;
+            var dAngle = (angleEnd - angleStart) / steps;
+            var faces = [];
+
+            for (var i = 0; i < steps; i++) {
+                var a1 = angleStart + i * dAngle;
+                var a2 = a1 + dAngle;
+                var aMid = (a1 + a2) * 0.5;
+                var lightVal = Math.cos(aMid + rotYaw - 0.6);
+
+                var p1 = project3D(xStart, Math.cos(a1) * rOuter, Math.sin(a1) * rOuter, cx, cy, scale);
+                var p2 = project3D(xEnd, Math.cos(a1) * rOuter, Math.sin(a1) * rOuter, cx, cy, scale);
+                var p3 = project3D(xEnd, Math.cos(a2) * rOuter, Math.sin(a2) * rOuter, cx, cy, scale);
+                var p4 = project3D(xStart, Math.cos(a2) * rOuter, Math.sin(a2) * rOuter, cx, cy, scale);
+
+                faces.push({
+                    pts: [p1, p2, p3, p4],
+                    z: (p1.depth + p2.depth + p3.depth + p4.depth) * 0.25,
+                    color: lightVal > 0.25 ? colors.light : (lightVal < -0.25 ? colors.dark : colors.mid),
+                    stroke: null
+                });
+
+                if (rInner > 0) {
+                    var ip1 = project3D(xStart, Math.cos(a1) * rInner, Math.sin(a1) * rInner, cx, cy, scale);
+                    var ip2 = project3D(xEnd, Math.cos(a1) * rInner, Math.sin(a1) * rInner, cx, cy, scale);
+                    var ip3 = project3D(xEnd, Math.cos(a2) * rInner, Math.sin(a2) * rInner, cx, cy, scale);
+                    var ip4 = project3D(xStart, Math.cos(a2) * rInner, Math.sin(a2) * rInner, cx, cy, scale);
+
+                    faces.push({
+                        pts: [ip1, ip2, ip3, ip4],
+                        z: (ip1.depth + ip2.depth + ip3.depth + ip4.depth) * 0.25,
+                        color: colors.inner || colors.dark,
+                        stroke: null
+                    });
+
+                    faces.push({
+                        pts: [p1, p4, ip4, ip1],
+                        z: (p1.depth + p4.depth + ip4.depth + ip1.depth) * 0.25,
+                        color: colors.cap || colors.light,
+                        stroke: null
+                    });
+
+                    faces.push({
+                        pts: [p2, p3, ip3, ip2],
+                        z: (p2.depth + p3.depth + ip3.depth + ip2.depth) * 0.25,
+                        color: colors.cap || colors.mid,
+                        stroke: null
+                    });
+                }
+            }
+
+            if (rInner > 0 && (angleEnd - angleStart) < Math.PI * 1.99) {
+                var wallAngles = [angleStart, angleEnd];
+                for (var wIdx = 0; wIdx < wallAngles.length; wIdx++) {
+                    var ang = wallAngles[wIdx];
+                    var w1 = project3D(xStart, Math.cos(ang) * rOuter, Math.sin(ang) * rOuter, cx, cy, scale);
+                    var w2 = project3D(xEnd, Math.cos(ang) * rOuter, Math.sin(ang) * rOuter, cx, cy, scale);
+                    var w3 = project3D(xEnd, Math.cos(ang) * rInner, Math.sin(ang) * rInner, cx, cy, scale);
+                    var w4 = project3D(xStart, Math.cos(ang) * rInner, Math.sin(ang) * rInner, cx, cy, scale);
+                    faces.push({
+                        pts: [w1, w2, w3, w4],
+                        z: (w1.depth + w2.depth + w3.depth + w4.depth) * 0.25,
+                        color: colors.cutWall || colors.light,
+                        stroke: '#1A1A1A'
+                    });
+                }
+            }
+
+            if (rInner === 0) {
+                var caps = [xStart, xEnd];
+                for (var cIdx = 0; cIdx < caps.length; cIdx++) {
+                    var xCap = caps[cIdx];
+                    var capPts = [];
+                    var zSum = 0;
+                    for (var k = 0; k < steps; k++) {
+                        var a = angleStart + k * dAngle;
+                        var pt = project3D(xCap, Math.cos(a) * rOuter, Math.sin(a) * rOuter, cx, cy, scale);
+                        capPts.push(pt);
+                        zSum += pt.depth;
+                    }
+                    faces.push({
+                        pts: capPts,
+                        z: zSum / steps,
+                        color: cIdx === 0 ? (colors.capFront || colors.light) : (colors.capBack || colors.mid),
+                        stroke: '#1A1A1A'
+                    });
+                }
+            }
+
+            faces.sort(function (a, b) { return b.z - a.z; });
+
+            var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+
+            for (var fIdx = 0; fIdx < faces.length; fIdx++) {
+                var f = faces[fIdx];
+                ctx.beginPath();
+                for (var pIdx = 0; pIdx < f.pts.length; pIdx++) {
+                    var p = f.pts[pIdx];
+                    if (pIdx === 0) ctx.moveTo(p.sx, p.sy);
+                    else ctx.lineTo(p.sx, p.sy);
+                    if (p.sx < minX) minX = p.sx;
+                    if (p.sx > maxX) maxX = p.sx;
+                    if (p.sy < minY) minY = p.sy;
+                    if (p.sy > maxY) maxY = p.sy;
+                }
+                ctx.closePath();
+                ctx.fillStyle = f.color;
+                ctx.fill();
+                if (f.stroke) {
+                    ctx.strokeStyle = f.stroke;
+                    ctx.lineWidth = 1.2;
+                    ctx.stroke();
+                }
+            }
+
+            if (labelText) {
+                var textPt = project3D((xStart + xEnd) * 0.5, 0, -rOuter * 1.03, cx, cy, scale);
+                if (textPt.depth < 0.25) {
+                    ctx.save();
+                    ctx.translate(textPt.sx, textPt.sy);
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '900 ' + Math.round(scale * 0.24) + 'px Tahoma, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('ALKALINE', 0, -scale * 0.04);
+                    ctx.fillStyle = '#4DB6E5';
+                    ctx.font = 'bold ' + Math.round(scale * 0.14) + 'px monospace';
+                    ctx.fillText('AA • LR6 • 1.5V', 0, scale * 0.15);
+                    ctx.restore();
+                }
+            }
+
+            if (partKey && minX < maxX) {
+                hitBoxes.push({ partKey: partKey, minX: minX, maxX: maxX, minY: minY, maxY: maxY });
+            }
+
+            return project3D((xStart + xEnd) * 0.5, -rOuter * 0.85, -rOuter * 0.6, cx, cy, scale);
+        }
+
+        function render3DLoop() {
+            animFrameId = requestAnimationFrame(render3DLoop);
+            if (!is3DActive) return;
+
+            var canvas = document.getElementById('battery3dCanvas');
+            if (!canvas) return;
+            var ctx = canvas.getContext('2d');
+            var w = canvas.width;
+            var h = canvas.height;
+            var cx = w * 0.5;
+            var cy = h * 0.53;
+
+            animTime += 0.016;
+            explodeCurrent += (explodeTarget - explodeCurrent) * 0.14;
+
+            if (spinEnabled && !isDragging) {
+                rotYaw += 0.012;
+            }
+
+            ctx.clearRect(0, 0, w, h);
+            var bgGrad = ctx.createRadialGradient(cx, cy, 20, cx, cy, Math.max(w, h) * 0.7);
+            bgGrad.addColorStop(0, '#293548');
+            bgGrad.addColorStop(1, '#0F172A');
+            ctx.fillStyle = bgGrad;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.05)';
+            ctx.lineWidth = 1;
+            var gridStep = Math.max(28, w / 20);
+            for (var gx = 0; gx < w; gx += gridStep) {
+                ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+            }
+            for (var gy = 0; gy < h; gy += gridStep) {
+                ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+            }
+
+            hitBoxes = [];
+            var baseScale = Math.min(w, h) * (explodeCurrent > 0.2 ? 0.15 : 0.21);
+
+            if (!isCutawayOpen) {
+                // بطارية الريموت الواقعية المغلقة (AA 1.5V)
+                draw3DCylinder(ctx, cx, cy, baseScale, -2.55, -2.25, 0.42, 0, 0, Math.PI * 2, {
+                    light: '#F8FAFC', mid: '#CBD5E1', dark: '#64748B', capFront: '#E2E8F0'
+                }, 'casing', false);
+
+                draw3DCylinder(ctx, cx, cy, baseScale, -2.25, -0.85, 1.18, 0, 0, Math.PI * 2, {
+                    light: '#FDE047', mid: '#F59E0B', dark: '#B45309', capFront: '#E2E8F0'
+                }, 'casing', false);
+
+                draw3DCylinder(ctx, cx, cy, baseScale, -0.85, 2.25, 1.18, 0, 0, Math.PI * 2, {
+                    light: '#334155', mid: '#1E293B', dark: '#090D16', capBack: '#CBD5E1'
+                }, 'casing', true);
+
+                var posSign = project3D(-2.4, -0.78, 0, cx, cy, baseScale);
+                var negSign = project3D(2.35, -0.78, 0, cx, cy, baseScale);
+                ctx.fillStyle = '#F7C654';
+                ctx.font = '900 ' + Math.round(baseScale * 0.34) + 'px Tahoma, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('+', posSign.sx, posSign.sy);
+                ctx.fillStyle = '#4DB6E5';
+                ctx.fillText('−', negSign.sx, negSign.sy);
+
+                updateCalloutPositions(null);
+            } else {
+                // المقطع العرضي الداخلي + التشريح
+                var cutStart = -0.35;
+                var cutEnd = Math.PI * 1.25;
+
+                var offCasing = -explodeCurrent * 2.55;
+                var offCathode = -explodeCurrent * 1.25;
+                var offSep = 0;
+                var offAnode = explodeCurrent * 1.25;
+                var offCollector = explodeCurrent * 2.55;
+
+                var pCasing = draw3DCylinder(ctx, cx, cy, baseScale, -2.25 + offCasing, 2.25 + offCasing, 1.22, 1.13, cutStart, cutEnd, {
+                    light: '#475569', mid: '#1E293B', dark: '#0F172A', cap: '#F7C654', cutWall: '#94A3B8'
+                }, 'casing', false);
+                draw3DCylinder(ctx, cx, cy, baseScale, -2.55 + offCasing, -2.25 + offCasing, 0.42, 0, 0, Math.PI * 2, {
+                    light: '#F8FAFC', mid: '#CBD5E1', dark: '#64748B', capFront: '#E2E8F0'
+                }, 'casing', false);
+
+                var pCathode = draw3DCylinder(ctx, cx, cy, baseScale, -2.05 + offCathode, 2.05 + offCathode, 1.09, 0.80, cutStart, cutEnd, {
+                    light: '#F87171', mid: '#E85A4F', dark: '#991B1B', cap: '#FCA5A5', cutWall: '#DC2626'
+                }, 'cathode', false);
+
+                var pSep = draw3DCylinder(ctx, cx, cy, baseScale, -1.90 + offSep, 1.90 + offSep, 0.76, 0.66, cutStart, cutEnd, {
+                    light: '#FDE047', mid: '#F7C654', dark: '#B45309', cap: '#FEF08A', cutWall: '#EAB308'
+                }, 'separator', false);
+
+                var pAnode = draw3DCylinder(ctx, cx, cy, baseScale, -1.75 + offAnode, 1.75 + offAnode, 0.62, 0.22, cutStart, cutEnd, {
+                    light: '#7DD3FC', mid: '#4DB6E5', dark: '#0369A1', cap: '#BAE6FD', cutWall: '#0284C7'
+                }, 'anode', false);
+
+                var pCollector = draw3DCylinder(ctx, cx, cy, baseScale, -1.55 + offCollector, 2.25 + offCollector, 0.16, 0, 0, Math.PI * 2, {
+                    light: '#FCD34D', mid: '#D97706', dark: '#92400E', capFront: '#FDE68A'
+                }, 'collector', false);
+                draw3DCylinder(ctx, cx, cy, baseScale, 2.22 + offCollector, 2.36 + offCollector, 1.20, 0, 0, Math.PI * 2, {
+                    light: '#F8FAFC', mid: '#CBD5E1', dark: '#64748B', capBack: '#E2E8F0'
+                }, 'collector', false);
+
+                if (explodeCurrent < 0.15) {
+                    var wirePts = [
+                        project3D(-2.55, 0, 0, cx, cy, baseScale),
+                        project3D(-2.95, 0, 0, cx, cy, baseScale),
+                        project3D(-2.95, -1.85, 0, cx, cy, baseScale),
+                        project3D(2.85, -1.85, 0, cx, cy, baseScale),
+                        project3D(2.85, 0, 0, cx, cy, baseScale),
+                        project3D(2.36, 0, 0, cx, cy, baseScale)
+                    ];
+                    ctx.beginPath();
+                    for (var wp = 0; wp < wirePts.length; wp++) {
+                        if (wp === 0) ctx.moveTo(wirePts[wp].sx, wirePts[wp].sy);
+                        else ctx.lineTo(wirePts[wp].sx, wirePts[wp].sy);
+                    }
+                    ctx.strokeStyle = '#F7C654';
+                    ctx.lineWidth = 3;
+                    ctx.stroke();
+
+                    if (circuitActive) {
+                        for (var ei = 0; ei < 6; ei++) {
+                            var prog = ((animTime * 0.35 + ei / 6) % 1);
+                            var ex = 2.85 - prog * 5.8;
+                            var ep = project3D(ex, -1.85, 0, cx, cy, baseScale);
+                            ctx.fillStyle = '#F7C654';
+                            ctx.beginPath();
+                            ctx.arc(ep.sx, ep.sy, 6.5, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.strokeStyle = '#1A1A1A';
+                            ctx.lineWidth = 1.5;
+                            ctx.stroke();
+                        }
+
+                        for (var ii = 0; ii < 6; ii++) {
+                            var ix = -1.3 + (ii / 5) * 2.6;
+                            var ir = 0.72 + Math.sin(animTime * 4 + ii) * 0.16;
+                            var ip = project3D(ix, -ir * 0.4, -ir * 0.85, cx, cy, baseScale);
+                            ctx.fillStyle = '#4DB6E5';
+                            ctx.beginPath();
+                            ctx.arc(ip.sx, ip.sy, 5.5, 0, Math.PI * 2);
+                            ctx.fill();
+                            ctx.strokeStyle = '#1A1A1A';
+                            ctx.lineWidth = 1.2;
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                updateCalloutPositions({
+                    casing: pCasing,
+                    cathode: pCathode,
+                    separator: pSep,
+                    anode: pAnode,
+                    collector: pCollector
+                });
+            }
+        }
+
+        function canvasDpr() {
+            var box = document.getElementById('canvas-stage');
+            var canvas = document.getElementById('battery3dCanvas');
+            if (!box || !canvas || box.clientWidth === 0) return 1;
+            return canvas.width / box.clientWidth;
+        }
+
+        function updateCalloutPositions(anchors) {
+            var box = document.getElementById('canvas-stage');
+            if (!box) return;
+            var dpr = canvasDpr();
+            var show = anchors && isCutawayOpen && explodeCurrent > 0.25;
+
+            var items = [
+                { id: 'label-casing', pt: anchors ? anchors.casing : null, dy: -22 },
+                { id: 'label-cathode', pt: anchors ? anchors.cathode : null, dy: 24 },
+                { id: 'label-separator', pt: anchors ? anchors.separator : null, dy: -26 },
+                { id: 'label-anode', pt: anchors ? anchors.anode : null, dy: 24 },
+                { id: 'label-collector', pt: anchors ? anchors.collector : null, dy: -22 }
+            ];
+
+            for (var i = 0; i < items.length; i++) {
+                var item = items[i];
+                var el = document.getElementById(item.id);
+                if (!el) continue;
+                if (!show || !item.pt) {
+                    el.classList.add('hidden');
+                    continue;
+                }
+                el.classList.remove('hidden');
+                var cssX = Math.max(60, Math.min(box.clientWidth - 60, item.pt.sx / dpr));
+                var cssY = Math.max(44, Math.min(box.clientHeight - 44, (item.pt.sy / dpr) + item.dy));
+                el.style.left = cssX + 'px';
+                el.style.top = cssY + 'px';
+            }
+        }
+
+        function setup3DInteraction() {
+            var canvas = document.getElementById('battery3dCanvas');
+            if (!canvas) return;
+
+            canvas.addEventListener('mousedown', function (e) {
+                isDragging = true;
+                prevPointer = { x: e.clientX, y: e.clientY };
+                clickStartPos = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mouseup', function (e) {
+                if (isDragging) {
+                    var dist = Math.hypot(e.clientX - clickStartPos.x, e.clientY - clickStartPos.y);
+                    if (dist < 6 && is3DActive) {
+                        handleCanvasClick(e.clientX, e.clientY);
+                    }
+                }
+                isDragging = false;
+            });
+
+            window.addEventListener('mousemove', function (e) {
+                if (!isDragging) return;
+                rotPitch += (e.clientX - prevPointer.x) * 0.01;
+                rotYaw += (e.clientY - prevPointer.y) * 0.01;
+                prevPointer = { x: e.clientX, y: e.clientY };
+            });
+
+            canvas.addEventListener('touchstart', function (e) {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                    clickStartPos = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                }
+            }, { passive: true });
+
+            canvas.addEventListener('touchend', function (e) {
+                if (isDragging && e.changedTouches && e.changedTouches.length === 1) {
+                    var touch = e.changedTouches[0];
+                    var dist = Math.hypot(touch.clientX - clickStartPos.x, touch.clientY - clickStartPos.y);
+                    if (dist < 8 && is3DActive) {
+                        handleCanvasClick(touch.clientX, touch.clientY);
+                    }
+                }
+                isDragging = false;
+            });
+
+            canvas.addEventListener('touchmove', function (e) {
+                if (!isDragging || e.touches.length !== 1) return;
+                rotPitch += (e.touches[0].clientX - prevPointer.x) * 0.012;
+                rotYaw += (e.touches[0].clientY - prevPointer.y) * 0.012;
+                prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            }, { passive: true });
+        }
+
+        function handleCanvasClick(clientX, clientY) {
+            var canvas = document.getElementById('battery3dCanvas');
+            if (!canvas) return;
+            var rect = canvas.getBoundingClientRect();
+            var dpr = canvasDpr();
+            var x = (clientX - rect.left) * dpr;
+            var y = (clientY - rect.top) * dpr;
+
+            if (!isCutawayOpen) {
+                setCutawayState(true);
+                return;
+            }
+
+            for (var i = hitBoxes.length - 1; i >= 0; i--) {
+                var b = hitBoxes[i];
+                if (x >= b.minX && x <= b.maxX && y >= b.minY && y <= b.maxY) {
+                    selectPart(b.partKey);
+                    break;
+                }
+            }
+        }
+
+        // ==========================================
+        // 4. بنك الأسئلة التفاعلي (6 أسئلة)
+        // ==========================================
+        var quizQuestions = [
+            {
+                q: "1. ما المادة التي تمثل الأنود (القطب السالب) في البطارية القلوية الجافة (AA)؟",
+                options: [
+                    "ثاني أكسيد المنغنيز (MnO₂)",
+                    "مسحوق الزنك (Zn)",
+                    "الجرافيت النقي",
+                    "أكسيد الرصاص"
+                ],
+                correct: 1,
+                explanation: "يتكون الأنود في البطارية القلوية من مسحوق الزنك (Zn) المخلوط بهلام الإلكتروليت لزيادة مساحة التفاعل."
+            },
+            {
+                q: "2. لماذا سُمّيت هذه البطارية بالبطارية (القلوية)؟",
+                options: [
+                    "لأن غلافها الخارجي مصنوع من البلاستيك",
+                    "لأن المحلول الإلكتروليتي فيها مادة قلوية هي هيدروكسيد البوتاسيوم (KOH)",
+                    "لأنها تعمل بالطاقة الشمسية",
+                    "لأنها تحتوي على حمض الكبريتيك المركز"
+                ],
+                correct: 1,
+                explanation: "تستخدم البطارية القلوية هيدروكسيد البوتاسيوم (KOH) كوسط إلكتروليتي بدلاً من كلوريد الأمونيوم الحمضي، مما يطيل عمرها."
+            },
+            {
+                q: "3. ما المادة التي يحدث عندها تفاعل الاختزال (الكاثود) في البطارية القلوية؟",
+                options: [
+                    "ثاني أكسيد المنغنيز (MnO₂)",
+                    "المسمار النحاسي",
+                    "مسحوق الزنك (Zn)",
+                    "الماء المقطر"
+                ],
+                correct: 0,
+                explanation: "يُختزل ثاني أكسيد المنغنيز (MnO₂) عند الكاثود مستقبلاً الإلكترونات القادمة عبر الدائرة الخارجية."
+            },
+            {
+                q: "4. ما وظيفة المسمار النحاسي الموجود في منتصف البطارية القلوية؟",
+                options: [
+                    "منع تسرب الغازات فقط",
+                    "جمع الإلكترونات الناتجة عن أكسدة الزنك وتوصيلها للقطب السالب (-)",
+                    "زيادة وزن البطارية",
+                    "تبريد التفاعل الكيميائي"
+                ],
+                correct: 1,
+                explanation: "يعمل المسمار النحاسي كمجمّع للتيار (Current Collector) لنقل الإلكترونات من مسحوق الزنك إلى القاعدة السالبة."
+            },
+            {
+                q: "5. كم يبلغ الجهد الكهربائي الاسمي للخلية القلوية الواحدة (AA)؟",
+                options: [
+                    "12.0 فولت",
+                    "9.0 فولت",
+                    "1.5 فولت",
+                    "0.5 فولت"
+                ],
+                correct: 2,
+                explanation: "تعطي الخلية القلوية القياسية فرق جهد ثابت يبلغ 1.5 فولت بفضل تفاعل الزنك مع ثاني أكسيد المنغنيز."
+            },
+            {
+                q: "6. تُصنّف البطارية القلوية الجافة ضمن الخلايا الجلفانية:",
+                options: [
+                    "الأولية (تُستخدم لمرة واحدة ولا يُنصح بإعادة شحنها)",
+                    "الثانوية القابلة للشحن مئات المرات",
+                    "خلايا الوقود الهيدروجينية",
+                    "خلايا التحليل الكهربائي"
+                ],
+                correct: 0,
+                explanation: "البطارية القلوية خلية أولية لأن تفاعلاتها الكيميائية غير انعكاسية بأمان، ومحاولة شحنها قد تسبب تسرب المحلول القلوي."
+            }
+        ];
+
+        var qIdx = 0;
+        var qScore = 0;
+        var qLocked = false;
+
+        function renderQuiz() {
+            qLocked = false;
+            var item = quizQuestions[qIdx];
+            var letters = ['أ', 'ب', 'ج', 'د'];
+
+            document.getElementById('q-counter').textContent = 'السؤال ' + (qIdx + 1) + ' من ' + quizQuestions.length;
+            document.getElementById('q-progress').style.width = (((qIdx + 1) / quizQuestions.length) * 100) + '%';
+            document.getElementById('q-text').textContent = item.q;
+
+            var optsDiv = document.getElementById('q-options');
+            optsDiv.innerHTML = '';
+
+            for (var i = 0; i < item.options.length; i++) {
+                (function (idx) {
+                    var btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.innerHTML = '<span>' + item.options[idx] + '</span><span class="option-letter">' + letters[idx] + '</span>';
+                    btn.onclick = function () { submitAnswer(idx, btn); };
+                    optsDiv.appendChild(btn);
+                })(i);
+            }
+
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+        }
+
+        function submitAnswer(chosenIdx, btnEl) {
+            if (qLocked) return;
+            qLocked = true;
+
+            var item = quizQuestions[qIdx];
+            var allBtns = document.getElementById('q-options').children;
+            var fb = document.getElementById('q-feedback');
+            var fbTitle = document.getElementById('q-feedback-title');
+            var fbDesc = document.getElementById('q-feedback-desc');
+
+            if (chosenIdx === item.correct) {
+                qScore++;
+                document.getElementById('q-score').textContent = 'النقاط: ' + qScore;
+                btnEl.style.backgroundColor = '#4DB6E5';
+                fb.style.backgroundColor = '#E0F2FE';
+                fbTitle.textContent = 'إجابة صحيحة! أحسنت';
+            } else {
+                btnEl.style.backgroundColor = '#E85A4F';
+                btnEl.style.color = '#FFFFFF';
+                allBtns[item.correct].style.backgroundColor = '#4DB6E5';
+                fb.style.backgroundColor = '#FEE2E2';
+                fbTitle.textContent = 'إجابة غير صحيحة';
+            }
+
+            fbDesc.textContent = item.explanation;
+            fb.classList.remove('hidden');
+
+            var nextBtn = document.getElementById('q-next-btn');
+            nextBtn.textContent = (qIdx === quizQuestions.length - 1) ? 'عرض النتيجة النهائية' : 'السؤال التالي';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            qIdx++;
+            if (qIdx < quizQuestions.length) {
+                renderQuiz();
+            } else {
+                document.getElementById('quiz-box').classList.add('hidden');
+                document.getElementById('quiz-end').classList.remove('hidden');
+                document.getElementById('q-final-score').textContent = qScore + ' / ' + quizQuestions.length;
+                document.getElementById('q-final-msg').textContent = (qScore >= 5)
+                    ? 'مستوى استيعاب ممتاز! شرح واضح ومفهوم لطلاب الفصل.'
+                    : 'نتيجة جيدة! يمكن مراجعة المجسم ثلاثي الأبعاد لتثبيت المعلومات.';
+            }
+        }
+
+        function resetQuiz() {
+            qIdx = 0;
+            qScore = 0;
+            document.getElementById('q-score').textContent = 'النقاط: 0';
+            document.getElementById('quiz-end').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            renderQuiz();
+        }
+
+        // تشغيل التهيئة فور اكتمال تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', function () {
+            setup3DInteraction();
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
